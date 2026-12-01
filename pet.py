@@ -16,11 +16,12 @@ import asyncio
 
 # == GLOBALS == #
 dotenv.load_dotenv()
-EMBEDDING_SIZE = 100
+EMBEDDING_SIZE = 50
 wv = KeyedVectors.load(os.path.join(Path(__file__).resolve().parent, 'vectors.wordvectors'))
 idx2class = ['butt_wiggle', 'chat', 'dance']
 model = joblib.load(os.path.join(Path(__file__).resolve().parent, 'mlp.joblib'))
 client = cohere.ClientV2(api_key=os.getenv("COHERE_API_KEY")) # initialise cohere client
+summary_path = os.path.join(Path(__file__).resolve().parent, 'summary.txt')
 messages = [
     {
         "role":"system",
@@ -73,7 +74,15 @@ messages = [
         - Small scene details (weather, a market stall, a seagull) are fine as long as they don't contradict the above.
     """
     }
+
 ]
+
+if os.path.exists(summary_path):
+    summary = ''
+    with open(summary_path) as file:
+        summary = file.read()
+    file.close()
+    messages.append({"role":"system", "content":"CHAT HISTORY: " + summary})
 
 # == COMMON UTILS == #
 
@@ -88,15 +97,23 @@ def sentence_embedding(sentence : str) -> np.ndarray:
     ''' generates sentence embeddings '''
     tokens = preprocess(sentence)
     result = np.zeros((EMBEDDING_SIZE,))
+    counter = 0
     for token in tokens:
+        value = np.pi/2**(counter//2)
+        if counter % 2 == 0:
+            value =np.sin(value)
+        else:
+            value =np.cos(value)
+        offset =np.full((EMBEDDING_SIZE,), value)
         try:
-            result = np.vstack(wv[token])
+            result = np.vstack([result, offset * (-1)**counter + wv[token]])
         except:
-            result = np.vstack(np.full(result[0,:].shape, 0.01))
-    return result.sum(axis=1)
+            result = np.vstack([result, offset * (-1)**counter])
+    return result.sum(axis=0)
 
 async def chatRequest(text: str) -> str:
     ''' sends a request to one of Cohere's free models '''
+    global messages
     messages.append({
         "role":"user",
         "content":text
@@ -119,6 +136,38 @@ async def chatRequest(text: str) -> str:
     })
     return reply
 
+async def summaryRequest() -> str | None:
+    ''' sends a request to one of Cohere's free models to generate a chat summary '''
+    print("Requesting a summary...")
+    prompt = [
+        {
+            "role":"system",
+            "content": """Generate a summary of the interaction that follows, in 4-5 sentences.
+            Do not miss out key details pertaining to tasks."""
+        }
+    ]
+    history = messages[1:]
+    try:
+        response = await asyncio.to_thread(
+            client.chat,
+            model="command-a-plus-05-2026",
+            messages=prompt + history,
+            temperature=0.2,
+        )
+        reply = next(
+            (item.text for item in response.message.content
+             if getattr(item, "text", None)),
+            None,
+        )
+        if not reply:
+            print("Summary request returned no text.")
+            return None
+    except Exception as e:
+        print(f"Summary request failed: {e}")
+        return None
+    print("Summary generated and returned!")
+    return reply
+
 # == CORE FUNCTIONAILITY == #
 
 class DesktopAssistant(QtWidgets.QWidget):
@@ -135,6 +184,7 @@ class DesktopAssistant(QtWidgets.QWidget):
         self.setWindowFlags(self.windowFlags() | QtCore.Qt.WindowType.FramelessWindowHint | QtCore.Qt.WindowType.WindowStaysOnTopHint)
         self.setAttribute(QtCore.Qt.WA_TranslucentBackground)
         self.app_ref =  app_ref
+        self._closing = False
 
         # set some internal variables for use
         self.idle_animation_key = idle_animation_name # the default animation to play
@@ -143,6 +193,7 @@ class DesktopAssistant(QtWidgets.QWidget):
         self.intent = 'chat' # the initial intent
         self.chat_message_delay = 10 # the time limit for which the chat messages in the bubble will stay
         self.chat_task: asyncio.Task[None] | None = None
+        self.summary_task : asyncio.Task[None] | None = None
         self.butt_wiggle_dialogues = [
             "Bruhhhh!",
             "Eww, pervert! But I'll do this just for your happiness! >:(",
@@ -217,7 +268,7 @@ class DesktopAssistant(QtWidgets.QWidget):
 
         # add exit button for convenience
         self.exit_button = QtWidgets.QPushButton("Exit")
-        self.exit_button.clicked.connect(self.app_ref.quit)
+        self.exit_button.clicked.connect(self.exit_app)
         self.layout.addWidget(self.exit_button)
         self.setFixedSize(400, 700)
 
@@ -279,6 +330,24 @@ class DesktopAssistant(QtWidgets.QWidget):
             self.textbox.setEnabled(True)
             self.textbox.setFocus()
 
+    async def _generate_summary(self) -> None:
+        try:
+            if self.chat_task and not self.chat_task.done():
+                await asyncio.gather(self.chat_task, return_exceptions=True)
+
+            summary = await summaryRequest()
+            if summary:
+                temp_path = f"{summary_path}.tmp"
+                try:
+                    with open(temp_path, mode='w', encoding='utf-8') as file:
+                        file.write(summary)
+                    os.replace(temp_path, summary_path)
+                except OSError as e:
+                    print(f"Could not save summary: {e}")
+        except Exception as e:
+            print(f"Could not generate summary: {e}")
+        finally:
+            self.app_ref.quit()
 
     def next_animation(self):
         ''' sets the next animation according to the animation key and the GIF counter '''
@@ -314,6 +383,30 @@ class DesktopAssistant(QtWidgets.QWidget):
             center_point = self.geometry().center() - self.chat_bubble.rect().center()
             self.chat_bubble.move(center_point)
         super().mousePressEvent(event)
+
+    def closeEvent(self, event: QtGui.QCloseEvent) -> None:
+        if self._closing:
+            event.accept()
+            return
+
+        event.ignore()
+        self.begin_shutdown()
+
+    def exit_app(self):
+        self.begin_shutdown()
+
+    def begin_shutdown(self) -> None:
+        if self._closing:
+            return
+
+        self._closing = True
+        self.exit_button.setEnabled(False)
+        self.textbox.setEnabled(False)
+        if self.chat_task and not self.chat_task.done():
+            self.chat_bubble.setText("Saving your conversation...")
+            self.chat_bubble.adjustSize()
+            self.chat_bubble.show()
+        self.summary_task = asyncio.create_task(self._generate_summary())
 
 
 if __name__ == "__main__":

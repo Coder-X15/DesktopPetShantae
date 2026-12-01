@@ -22,9 +22,9 @@ def main():
     tokenized_corpus = load_corpus()
 
     # learn the embedding
-    model = FastText(vector_size=100, window=3, min_count=1)
+    model = FastText(vector_size=50, window=3, min_count=1)
     model.build_vocab(corpus_iterable = tokenized_corpus)
-    model.train(corpus_iterable=tokenized_corpus, total_examples=len(tokenized_corpus), epochs = 5)
+    model.train(corpus_iterable=tokenized_corpus, total_examples=len(tokenized_corpus), epochs = 10)
 
     # save the vector lookup
     wordvectors = model.wv

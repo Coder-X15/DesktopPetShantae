@@ -16,7 +16,7 @@ wv = KeyedVectors.load(os.path.join(Path(__file__).resolve().parent, 'vectors.wo
 TRAIN_PATH = os.path.join(Path(__file__).resolve().parent, 'datasets/', 'intents.csv')
 DEFAULT_TEXT_LABEL='text'
 DEFAULT_INTENT_LABEL='intent'
-EMBEDDING_SIZE=100 # default embedding size
+EMBEDDING_SIZE=50 # default embedding size
 
 # we'll fit the LabelEncoder on the parent dataset's `intent` column
 labenc = LabelEncoder()
@@ -27,12 +27,19 @@ def sentence_embedding(sentence : str) -> np.ndarray:
     ''' generates sentence embeddings '''
     tokens = preprocess(sentence)
     result = np.zeros((EMBEDDING_SIZE,))
+    counter = 0
     for token in tokens:
+        value = np.pi/2**(counter//2)
+        if counter % 2 == 0:
+            value =np.sin(value)
+        else:
+            value =np.cos(value)
+        offset =np.full((EMBEDDING_SIZE,), value)
         try:
-            result = np.vstack(wv[token])
+            result = np.vstack([result, offset * (-1)**counter + wv[token]])
         except:
-            result = np.vstack(np.full(result[0,:].shape, 0.01))
-    return result.sum(axis=1)
+            result = np.vstack([result, offset * (-1)**counter])
+    return result.sum(axis=0)
 
 def generate_datasets(dataset_path : str) -> tuple[np.ndarray, np.ndarray]:
     ''' construct the vector dataset for training and return as X, y '''
@@ -54,9 +61,9 @@ def main() -> None:
 
     # construct the search grid
     search_grid = {
-        'hidden_layer_sizes' : [(30, 30), (30, 30, 10), (100, 100, 100), (1000, 100)], 
-        'learning_rate_init':[0.001, 0.005, 0.01],
-        'random_state' : [0, 42, 100],
+        'hidden_layer_sizes' : [(50, 50)], 
+        'learning_rate_init':[0.0005, 0.001, 0.007, 0.01],
+        'random_state' : [42, 100],
         'learning_rate' : ['adaptive', 'constant']
     }
 
