@@ -3,3 +3,5 @@
 .env
 *.npy
 __pycache__/
+summary.txt
+
