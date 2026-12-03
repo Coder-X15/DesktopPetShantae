@@ -29,7 +29,7 @@ Paste your API key in `.env.local`. rename it to `.env` and there you go, you ca
 - [X] Add a chat backend (maybe using some enterprise API or my own shi)
 - [X] Add an intent classifier to direct stuff properly
 - [X] Look for collaborators who could do the Windows/Mac edition
-
+- [ ] Add a reinforcement-learning based intent classifier
 ## Intent Classification Workflow
 - I initially thought of implementing a custom TF-IDF vectorizer with OOV tokens mapped to `<UNK>` but that would make the final input vectors sparse for a sentence with a lot of OOV tokens. Instead, I will rely on `gensim.models.FastText` since it can also deal with OOV tokens
 - **Sentence embedding**: sum of all the word embeddings
