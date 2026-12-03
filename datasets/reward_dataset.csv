@@ -1,0 +1,1001 @@
+text,label
+I ordered it last Tuesday.,not_complaint
+My package hasn't arrived.,not_complaint
+"hmm, what time is it?",not_complaint
+I think you misheard me.,complaint
+I can't remember how to talk to a human agent.,not_complaint
+The payment didn't go through yesterday.,not_complaint
+I don't have the receipt with me.,not_complaint
+hi there,not_complaint
+"Wrong response, I need something else thanks",complaint
+"Yes, I want to talk to a human agent.",not_complaint
+Can you help me get a refund please,not_complaint
+yeah that's not a valid answer to what I said.,complaint
+"Okay, that's clear please",not_complaint
+Please help me change my email address.,not_complaint
+I didn't ask for that.,complaint
+"That's not it, you're answering the wrong thnig.",complaint
+"No, nothing more. Thanks!",not_complaint
+okay are you a bot?,not_complaint
+"Totally worng, try once more.",complaint
+"okay not that, I need to upgrade my plan.",complaint
+"It's not about that, it's aobut something else.",complaint
+You haven't understood a word I said.,complaint
+"No, no, that's fine, thank you.",not_complaint
+Nobody has called me back.,not_complaint
+"Great, that worekd.",not_complaint
+"Yes, exactly.",not_complaint
+You completely missed the point.,complaint
+Exactly what I was looking for.,not_complaint
+"hey, not now, maybe later.",not_complaint
+"Don't download my invoice yet, first tell me what it costs.",not_complaint
+How do I talk to a human agent?,not_complaint
+I haven't been charged correctly this month.,not_complaint
+"well, awesome, thanks.",not_complaint
+give me a sec,not_complaint
+"Not at all, I'm happy with that.",not_complaint
+"Ugh, you got the wrong thing again right now",complaint
+"No, it's for personal use.",not_complaint
+I can't recall right now.,not_complaint
+"No, I think that's it for today, thanks a lot.",not_complaint
+"Got it, thanks.",not_complaint
+"Yes, the same card as before.",not_complaint
+"Wrong, I want to check my account balance.",complaint
+"so sorry, back now",not_complaint
+I don't know.,not_complaint
+"yeah mismatch, that has no link to what I typed.",complaint
+"Great, appreciate it lol",not_complaint
+Now I'd like to download my invoice.,not_complaint
+"Ugh, you got the wrong thing again.",complaint
+"well, not sure yet, let me think.",not_complaint
+"Nothing else, thanks!",not_complaint
+I ddin't ask for that and I don't need it.,complaint
+"hey, what's the weather like tomorrow?",not_complaint
+"Awesome, thanks.",not_complaint
+"Yes, that's correct.",not_complaint
+"hey, nope.",complaint
+"No, I don't have a promo code lol",not_complaint
+I didn't ask for that and I don't need it.,complaint
+"hmm, you misunderstood, I'd like to reschedule my appointment.",complaint
+Can I check my acocunt balance without calling anyone?,not_complaint
+Wrong again though,complaint
+"I wasn't asking to check my account balance, I want to book an appointment.",complaint
+You misunderstood me.,complaint
+"You went with reschedule my appointment, which is wrong, I want to check my account balance.",complaint
+"You misunderstood, I'd like to change my email address please",complaint
+okay that response belongs to a completely different conversation.,complaint
+That's a different thing altogether.,complaint
+I'll be back in a minute,not_complaint
+"um no, you're not getting it.",complaint
+I have no idea what my order numebr is.,not_complaint
+That isn't what I wanted.,complaint
+"Come on, try aagin.",complaint
+"Wrong, I want to update my billing address.",complaint
+good morning right now,not_complaint
+I don't remember.,not_complaint
+"wow, okay",not_complaint
+"That was the wrong cohice, please go back and redo it.",complaint
+That isn't even related to my request.,complaint
+I said I want to download my invoice.,complaint
+"Not even close, I said something else.",complaint
+The charge was around forty dollars.,not_complaint
+Wrong please,complaint
+"well, that was the wrong thing, I asked about something else",complaint
+That has nothing to do with my issue.,complaint
+so not what I was looking for.,complaint
+"I meant track my package, you got it wrong.",complaint
+That answer is for a different requset.,complaint
+"hey, the app won't open on my phone.",not_complaint
+"I'd like to download my invoice, no rush.",not_complaint
+"This product is terrible, I want to return it.",not_complaint
+okay no need to apologize.,not_complaint
+"Great, that worked.",not_complaint
+"Spot on, thank you.",not_complaint
+I'm afriad that isn't quite what I was asking.,complaint
+Right on right now,not_complaint
+"hey, wonderful, that's what I meant.",not_complaint
+"I'm getting frustrated, you keep misreading me.",complaint
+"Pretty useless response, honestly please",complaint
+"You went with add a payment method, which is wrong, I want to change my email address.",complaint
+"Yes, exaclty.",not_complaint
+"hmm, ah, that makes sense now.",not_complaint
+um that doesn't answer my question.,complaint
+How do I check my account balance?,not_complaint
+Let me try again: I want to check my account balance.,complaint
+"That reply is wrong, so please fix it right now",complaint
+I don't mind waiting.,not_complaint
+"Yes, that's what I wanted lol",not_complaint
+No. That is not what I was asking about.,complaint
+"I meant to check my account balance, not to download my invoice.",complaint
+"I meant check my order status, you got it wrong.",complaint
+That's not what I'm trying to do lol,complaint
+"hey, I have explained my request very clearly and you still answered the wrong question, which is really annoying.",complaint
+"Let me check, I don't have it in front of me.",not_complaint
+That isn't what I wanted please,complaint
+"Ok thank you, this is good.",not_complaint
+"Don't apologize, you did great.",not_complaint
+The account is under my wife's name right now,not_complaint
+"well, no, it's for personal use.",not_complaint
+It was on March 3rd please,not_complaint
+"hey, mismatch, that has no link to what I typed.",complaint
+tell me a joke,not_complaint
+okay that doesn't match what I said.,complaint
+"That can't be right, I never requested that right now",complaint
+I wouldn't know.,not_complaint
+"Next, I need to upgrade my plan.",not_complaint
+yeah that's not helpful at all.,complaint
+right,not_complaint
+makes sense,not_complaint
+Wrong again.,complaint
+"Yes, that's what I wanted.",not_complaint
+You got that wrong.,complaint
+You're answering a question I never posed.,complaint
+um nope. Wrong. Not what I want.,complaint
+Can I check my account balance without calling anyone?,not_complaint
+Why are you answering a different question?,complaint
+"listen, good, please get a refund now.",not_complaint
+What? That's the wrong thing entirely.,complaint
+"hey, lol",not_complaint
+"I don't want to wait, can I reset my password now?",not_complaint
+Can you help me check my order status?,not_complaint
+"Not that one, something else entirely.",complaint
+"Next, I need to cancel my subscription.",not_complaint
+Misunderstood again.,complaint
+"um I don't want that, I wanted something different.",complaint
+It's no trouble at all.,not_complaint
+You clearly misread me.,complaint
+"No, I haven't tried resatrting it.",not_complaint
+Why are you trying to close my account? I said check my account balance.,complaint
+"Not that one, something else entirely please",complaint
+so right on.,not_complaint
+"yeah nice, that was quick.",not_complaint
+"Thanks, that's exactly what I needed.",not_complaint
+You not understand my question.,complaint
+"Actually, I meant to get a reufnd.",complaint
+"That's an odd reply, it doesn't fit what I wrote.",complaint
+"that was the wrong thing, I asked about something else",complaint
+"Not necessary, but thank you lol",not_complaint
+"No, I'm asking how to track my package thanks",complaint
+That's the one though,not_complaint
+"No, you're not getting it though",complaint
+I'm afraid that isn't quite what I was asking.,complaint
+"Not at the moment, thanks please",not_complaint
+"No, I don't need anything else.",not_complaint
+"ok so hmm, I think there's been a mix-up.",complaint
+That answer is for a different request.,complaint
+"Wrong response, I need something else.",complaint
+"Not certain, maybe tomorrow.",not_complaint
+"hey, yes, that's what I wanted.",not_complaint
+Bad answer.,complaint
+"Totally wrong, try once more please",complaint
+I nveer asked about that.,complaint
+"I wasn't asking to get a refund, I want to close my account.",complaint
+"listen, after all that explaining, that's still not what I meant, so let me try one more time.",complaint
+"You went with get a refund, which is wrong, I want to close my account.",complaint
+I said I want to change my email address.,complaint
+"No, you've got me all wrong.",complaint
+What I actually want is to talk to a human agent.,complaint
+so frustrating. You keep answering the wrong question.,complaint
+good evening please,not_complaint
+Why did you think I wanted to change my email address? I need to update my billing address.,complaint
+What's the fastest way to track my package?,not_complaint
+"hmm, I don't want this subscription anymore, how do I cancel?",not_complaint
+Your'e not understanding me.,complaint
+"I'm frustrated with my internet, it keeps dropping.",not_complaint
+Can I change my email address without calling anyone?,not_complaint
+I couldn't have done it without you.,not_complaint
+I never got the confirmation email.,not_complaint
+That's not helpful at all please,complaint
+ok so that's not what I meant.,complaint
+What I actually want is to reschedule my appointment.,complaint
+Can you help me book an appointment?,not_complaint
+yeah way off. I need you to listen.,complaint
+It's the blue one.,not_complaint
+Not what I was lokoing for.,complaint
+"Sorry, but that doesn't match my rqeuest.",complaint
+"hey, please help me change my email address.",not_complaint
+"That's no use to me, it doesn't address my problem.",complaint
+"Good answer, that's what I wanted to know.",not_complaint
+"yeah I don't want to book an appointment, I just want to talk to a human agent.",not_complaint
+ok so exactly what I was looking for.,not_complaint
+"I'm stuck on the payment page, it just spins.",not_complaint
+"You misunderstood, I'd like to reschedule my appointment.",complaint
+That's not the same thing at all.,complaint
+"This is not my meaning, I asked another thing.",complaint
+"No, I'm asking how to close my account.",complaint
+"No, don't do that, I wanted something else.",complaint
+"listen, are you a bot?",not_complaint
+That's not what I meant.,complaint
+Unfortunately that's not what I was hoping for please,complaint
+ok so that's not what I intended.,complaint
+That reply makes zero sense for my request.,complaint
+It starts with 7 and ends with 9.,not_complaint
+"I meant add a payment method, you got it wrong.",complaint
+"I meant to close my account, not to add a payment method.",complaint
+I haven't heard back from support in three days.,not_complaint
+Incorrect. Please redo that.,complaint
+"yeah yes please, go ahead and get a refund.",not_complaint
+You're not understanding me.,complaint
+"um no, you've got me all wrong.",complaint
+"hmm, that's not bad, actually pretty good.",not_complaint
+"I have explianed my request very clearly and you still answered the wrong question, which is really annoying.",complaint
+"Pretty useless response, honestly thanks",complaint
+are you a bot?,not_complaint
+What I actually want is to download my invoice.,complaint
+Not a big deal.,not_complaint
+No worries at all please,not_complaint
+The charge on my statement does'nt look right.,not_complaint
+"listen, no, that's okay, thanks.",not_complaint
+I'm not sure how to reest my password.,not_complaint
+"After all that explaining, that's still not what I meant, so let me try one more time.",complaint
+I said I want to book an appointment.,complaint
+Nope. Wrong. Not what I want.,complaint
+I'm not sure which plan I'm on.,not_complaint
+"well, yes please.",not_complaint
+"Sorry, I think you misread my message.",complaint
+You've clearly got the wrnog end of the stick.,complaint
+"No, I dind't use a coupon.",not_complaint
+Why did you think I wanted to close my account? I need to talk to a human agent.,complaint
+"listen, the website keeps crashing when I log in.",not_complaint
+Way off. I need you to listen.,complaint
+"Cool, that hleps.",not_complaint
+"Perfect, thank you!",not_complaint
+I'm not receiving any notifications.,not_complaint
+Wrong topic.,complaint
+ok so that's the wrong answer.,complaint
+"No, that's everything, thank you.",not_complaint
+I am not asking this. I ask about something else.,complaint
+"okay nothing wrong with that, sounds good.",not_complaint
+Sounds good.,not_complaint
+"Actually, I meant to reschedule my appointment.",complaint
+That's toatlly off.,complaint
+"Yes, thta's correct.",not_complaint
+"hmm, testing",not_complaint
+"hey, no, don't do that, I wanted something else.",complaint
+"My order is wrong, they sent the wrong size lol",not_complaint
+"well, that doesn't match what I said.",complaint
+okay that doesn't answer my question.,complaint
+I'm not sure how to check my order status.,not_complaint
+"hmm, that's not what I intended.",complaint
+Way off. I need you to listne.,complaint
+"Excellent, exactly what I was hoping for.",not_complaint
+"That's not what I typed, did you even read it please",complaint
+"You're not listening, are you?",complaint
+I've told you twice now what the problem is and you still haven't understood it.,complaint
+um it's the Visa ending 4242.,not_complaint
+It's the Visa enidng 4242.,not_complaint
+"Hmm, that's way off from what I wanted.",complaint
+My subscription was renewed and I never agreed to that.,not_complaint
+"Not necessary, but thank you!",not_complaint
+"Not that, I need to reschedule my appointment.",complaint
+That solved it.,not_complaint
+"hey, no worries at all.",not_complaint
+so that's not what I meant.,complaint
+"I wasn't asking to check my order status, I want to cancel my subscription.",complaint
+thanks for waiting,not_complaint
+what time is it?,not_complaint
+You not understnad my question.,complaint
+No complaints here.,not_complaint
+That's irrelevant.,complaint
+ok,not_complaint
+"Terrible, that's irrelevant to me.",complaint
+There's an error code on my screen and I don't know what it menas.,not_complaint
+Frustrating. You keep answering the wrong question thanks,complaint
+No hard feelings.,not_complaint
+I want to reset my password.,not_complaint
+"well, awful answer, you're off track.",complaint
+"ok so that isn't helpful, and it isn't related to my message.",complaint
+yeah you mixed that up with something else.,complaint
+"That's not it, you're answering the wrong thing.",complaint
+"Hold on, yuo've got the wrong idea here.",complaint
+"um yes, I understand now, thank you.",not_complaint
+okay that's not the problem I described.,complaint
+You mixed that up with something else.,complaint
+"Yes please, go ahead and cancel my subscription.",not_complaint
+hey,not_complaint
+That wasn't my question.,complaint
+"No, I'm asking how to add a payment method.",complaint
+"That was on the fifth, I think.",not_complaint
+Youv'e clearly got the wrong end of the stick.,complaint
+good eveinng,not_complaint
+Not what I was looking for.,complaint
+The delivrey was late and the box is damaged.,not_complaint
+um I've told you twice now what the problem is and you still haven't understood it.,complaint
+What? That's the wrong thnig entirely.,complaint
+"You went with download my invoice, which is wrong, I want to book an appointment.",complaint
+That's not a valid answer to what I said.,complaint
+hmm please,not_complaint
+"well, that's not the problem I described.",complaint
+"I'm sorry but that's incorrect, let me explain again.",complaint
+Looks good to me.,not_complaint
+My coupon isn't working at checkout.,not_complaint
+I'd like to talk to a human agent.,not_complaint
+"You went with cancel my subscription, which is wrong, I want to upgrade my plan.",complaint
+I wasn't asking about that.,complaint
+"Okay, that's clear.",not_complaint
+What's the fastest way to update my billing address?,not_complaint
+No. That is not what I was asking about right now,complaint
+"No, you've got me all wrong right now",complaint
+"hey, who are you?",not_complaint
+"so it's not that, try again.",complaint
+"listen, ok that is the wrong feature, I wanted the other one.",complaint
+"yeah please try again, that was wrong.",complaint
+I can't remember how to book an appointment.,not_complaint
+"yeah this is frustrating, that's the wrong action.",complaint
+"No doubt, that's the right one.",not_complaint
+I need to reschedule my appointment but I don't have my account number.,not_complaint
+"well, exactly, I want to check my account balance.",not_complaint
+okay that's not the same thing at all.,complaint
+"I'm trying to check my account balance, not that.",complaint
+"No, it's for personal use thanks",not_complaint
+hmm,not_complaint
+Don't mention it.,not_complaint
+I can't thank you enough.,not_complaint
+"ok so okay, give me a second",not_complaint
+That doesn't match what I said.,complaint
+"No, I'm asking how to get a refund.",complaint
+"No, that's the wrong department, not what I asekd.",complaint
+ok so I asked for something else entirely.,complaint
+"Nice, that was quick.",not_complaint
+bye,not_complaint
+thanks for waiting please,not_complaint
+"hmm, never mind the earlier question, this answer covers it.",not_complaint
+Why are you trying to check my account balance? I said upgrade my plan.,complaint
+"hmm, no, I'm not a premium member.",not_complaint
+yeah you didn't get what I said.,complaint
+"That is off topic, you missed my question.",complaint
+"um no, that's not what I asked.",complaint
+"hmm, you're answering a question I never posed.",complaint
+"I don't want to talk to a human agent, I just want to check my account balance.",not_complaint
+"listen, I'm sorry but that's incorrect, let me explain again.",complaint
+"That was not difficult at all, thank you.",not_complaint
+"I haven't been able to update my billing address, can you help?",not_complaint
+"hmm, the account is under my wife's name.",not_complaint
+"Right, that's what I want, to update my billing address.",not_complaint
+That is the opposite of what I asked for.,complaint
+um that's right.,not_complaint
+"okay, give me a second",not_complaint
+"Actually, I meant to get a refund.",complaint
+The delivery was late and the box is damaged.,not_complaint
+yeah that's a different thing altogether.,complaint
+"Nope, that's not what I'm after.",complaint
+That's off the mark thanks,complaint
+"No, that's not what I asked.",complaint
+"No, I wanted to talk to a human agent.",complaint
+yeah you haven't understood a word I said.,complaint
+"No, it's for personal use right now",not_complaint
+Way off. I need you to litsen.,complaint
+"Wonderful, tha'ts what I meant.",not_complaint
+"No, that's not right.",complaint
+"It's not that, try again though",complaint
+I wasn't talking about that at all though,complaint
+"Not at the moment, thanks.",not_complaint
+"I don't want to reschedule my appointment, I just want to add a payment method.",not_complaint
+hello,not_complaint
+lol right now,not_complaint
+This isn't what I asked for.,complaint
+"hmm, the delivery was to my office.",not_complaint
+"My order is wrong, they sent the wrong size.",not_complaint
+Frustrating. You keep answering the wrong question.,complaint
+What I actually want is to get a refund.,complaint
+"um come on, try again.",complaint
+"I don't want to check my account balance, I just want to check my order status.",not_complaint
+I don't understand my latest bill.,not_complaint
+You've mistaken my request for something else.,complaint
+"ok so no, I didn't use a coupon.",not_complaint
+"I'd like to reschedule my appointment, no rush.",not_complaint
+how are you today?,not_complaint
+I'm afraid that isn't quite what I was asking lol,complaint
+okay I think the system misunderstood.,complaint
+"Not quite, that's not what I need though",complaint
+one more thing,not_complaint
+"I meant talk to a human agent, you got it wrong.",complaint
+"Never been easier, thanks.",not_complaint
+My username is sam_k.,not_complaint
+"yeah no, no, that's not at all what I'm after.",complaint
+"hey, no, that's perfect, thanks.",not_complaint
+"Mistaken again, I asked about something different.",complaint
+Why can't I add a payment method?,not_complaint
+I said I want to reset my password.,complaint
+good evening,not_complaint
+"Hmm, I'm not certain please",not_complaint
+How do I check my order status?,not_complaint
+yeah you clearly misread me.,complaint
+I don't have it handy.,not_complaint
+so you got that wrong.,complaint
+good morning,not_complaint
+that was fast,not_complaint
+okay how do I upgrade my plan?,not_complaint
+Now I'd like to close my account.,not_complaint
+"Brilliant, cheesr.",not_complaint
+"That doesn't help, you didn't read my messaeg.",complaint
+"I don't want to download my invoice, I just want to close my account.",not_complaint
+"yeah that's very kind of you, the answer was just what I needed and I appreciate the quick reply.",not_complaint
+"Nope, not that.",complaint
+I live in Kochi.,not_complaint
+"Hold on, you've got the wrnog idea here.",complaint
+"listen, that's not it. Not at all.",complaint
+"No, that's prefect, thanks.",not_complaint
+"listen, no, that has nothing to do with what I asked.",complaint
+"No doubt, that's the right one right now",not_complaint
+"Please try again, that was wrong.",complaint
+Can you help me get a refund?,not_complaint
+one momnet please,not_complaint
+That's a completely different request.,complaint
+It's no trobule at all.,not_complaint
+I'm not sure how to check my account balance.,not_complaint
+"well, I'm not happy with my current plan, can I switch?",not_complaint
+I don't remebmer.,not_complaint
+"um that doesn't help, you didn't read my message.",complaint
+ok so thats wrong,complaint
+"It's not about that, it's about something else right now",complaint
+"yeah that was the wrong thing, I asked about something else",complaint
+I'm not sure how to close my account.,not_complaint
+I didn't want that opiton.,complaint
+"well, I explained that I was locked out for two days and you keep giving me billing info, that's not what I need.",complaint
+You didn't get what I said.,complaint
+so I wasn't asking about that.,complaint
+okay ok,not_complaint
+Seriously? That's the wrong thnig.,complaint
+um you clearly misread me.,complaint
+The email is on file already.,not_complaint
+"It's not that, try again.",complaint
+"I'm really annoyed, I was double charged.",not_complaint
+"No, I haven't tried restarting it.",not_complaint
+That's not the problem I described.,complaint
+"Next, I need to book an appointment.",not_complaint
+"No, not check my account balance. I want to get a refund.",complaint
+"well, that's irrelevant.",complaint
+"hold on, my phone is ringing",not_complaint
+That isn't what I wanetd.,complaint
+"That's not what I typed, did you even read it?",complaint
+"well, no, nothing more. Thanks!",not_complaint
+"Terrilbe, that's irrelevant to me.",complaint
+"I wasn't asking to change my email address, I want to check my account balance.",complaint
+Tha'ts irrelevant.,complaint
+Can I chnage my email address without calling anyone?,not_complaint
+what's the weather like tomorrow?,not_complaint
+What I actually want is to update my billing address.,complaint
+"No, that's not right lol",complaint
+"well, that did the trick.",not_complaint
+Please don't charge my card again.,not_complaint
+Wrong.,complaint
+"Misread again, wow.",complaint
+"You gave me the book an appointment option, but I need to add a payment method.",complaint
+Nobody has called me back thanks,not_complaint
+"Yes, I want to upgrade my plan.",not_complaint
+ok so I said I want to change my email address.,complaint
+I didn't say that.,complaint
+I want to talk to a human agent.,not_complaint
+"Exactly, I want to track my package.",not_complaint
+"You misunderstood, I'd like to check my order status.",complaint
+"I don't want to wait, can I get a refund now?",not_complaint
+"I'd like to rseet my password, no rush.",not_complaint
+"Ugh, you got the wrong thing again please",complaint
+"Not that, I need to upgrade my plan.",complaint
+"I'm not happy with my current plan, can I switch?",not_complaint
+"Sorry, you misread that. I want to cancel my subscription.",complaint
+I'm not sure.,not_complaint
+"That's no use to me, it doesn't address my problem right now",complaint
+"Ok that is the wrong feature, I wanted the other one.",complaint
+"okay sorry, I think you misread my message.",complaint
+"I'm really annoyed, I was double cahrged.",not_complaint
+yeah good morning,not_complaint
+"That's not what I meant, I need to close my account.",complaint
+"That was on the fifth, I tihnk.",not_complaint
+"I can't check my order status online, can you do it for me?",not_complaint
+"That can't be right, I never requested that.",complaint
+"hmm, I'd like to check my account balance.",not_complaint
+Yes please.,not_complaint
+I said I want to check my order status.,complaint
+"Wow, that was easy, thanks.",not_complaint
+The acocunt is under my wife's name.,not_complaint
+okay who are you?,not_complaint
+"Next, I need to check my account balance.",not_complaint
+"Not a problem, take your time lol",not_complaint
+"ok so I can't believe how fast that was, thank you!",not_complaint
+"That doesn't help, you didn't read my message thanks",complaint
+What's the fastest way to update my billing address right now,not_complaint
+talk later,not_complaint
+um that's not it. Not at all.,complaint
+"You gave me the add a payment method option, but I need to upgrade my plan.",complaint
+"Sorry, you misread that. I want to close my account.",complaint
+"Yep, go ahead.",not_complaint
+This is useless!,complaint
+"hey, no, not reschedule my appointment. I want to check my order status.",complaint
+"Wrong, I want to change my email address.",complaint
+Great job.,not_complaint
+"listen, let me rephrase that, you seem confused.",complaint
+"No no no, that's not it.",complaint
+"Okay, that's clear lol",not_complaint
+No problme.,not_complaint
+"No, that's everything, thank you thanks",not_complaint
+No rush.,not_complaint
+"No, I never mentioned that.",complaint
+yeah I never asked about that.,complaint
+"Not at the momnet, thanks.",not_complaint
+"That was the wrong response, you misunderstood.",complaint
+"Yes please, go ahead and reset my password.",not_complaint
+okay that answer is for a different request.,complaint
+so I haven't heard back from support in three days.,not_complaint
+"Not sure yet, let me thnik.",not_complaint
+The app won't open on my phone.,not_complaint
+ok so you're answering a question I never posed.,complaint
+I can't recall right now please,not_complaint
+"Sorry, you misread that. I want to download my invoice.",complaint
+"No problem, I understand.",not_complaint
+"I meant to reset my password, not to add a payment method.",complaint
+"so that's not it, you're answering the wrong thing.",complaint
+"I wasn't asking to book an appointment, I want to talk to a human agent.",complaint
+"Not that one, something else entireyl.",complaint
+"so this is not my meaning, I asked another thing.",complaint
+You misudnerstood me.,complaint
+"I'm not trying to change my email address, I need to book an appointment.",not_complaint
+"I don't want this subscription anymore, how do I cancel?",not_complaint
+"Awful answre, you're off track.",complaint
+"Ah, that makes sense now.",not_complaint
+"well, wrong topic.",complaint
+"Come on, try again.",complaint
+so one more thing,not_complaint
+I need to track my package but I don't have my account number.,not_complaint
+makes sense right now,not_complaint
+"That's an odd reply, it doesn't fit what I wroet.",complaint
+"No, that's perfect, thanks.",not_complaint
+Incorretc. Please redo that.,complaint
+"I meant add a payment method, you got it wrong though",complaint
+"hey, that's not what I typed, did you even read it?",complaint
+"yeah thanks, that's exactly what I needed.",not_complaint
+"You misunderstood, I'd like to track my packgae.",complaint
+No need to apologize.,not_complaint
+"No, I need sometihng completely different.",complaint
+"Not that, I need to reset my password.",complaint
+No hard feelnigs.,not_complaint
+"listen, it starts with 7 and ends with 9.",not_complaint
+"No, not check my order status. I want to reschedule my appointment.",complaint
+"It's a gift, so no gift receipt.",not_complaint
+Could you get a refund for me?,not_complaint
+"I don't want to check my order status, I just want to cancel my subscription.",not_complaint
+"okay not even close, I said something else.",complaint
+"That was on the fifth, I think thanks",not_complaint
+"listen, that was the wrong choice, please go back and redo it.",complaint
+"Yes, that's it, I need to get a refund.",not_complaint
+I didn't authorize that payment.,not_complaint
+what can you do?,not_complaint
+That reply makes zero sense for my request though,complaint
+"I meant book an appointment, you got it wrong.",complaint
+thats wrong,complaint
+"ok so wrong response, I need something else.",complaint
+"That was not difficult at all, thank you though",not_complaint
+what's your name?,not_complaint
+"This is not my meaning, I asked another thing thanks",complaint
+um this isn't what I asked for.,complaint
+"Ntohing to add, that covers it.",not_complaint
+"No, that has nothing to do with what I asked.",complaint
+The charge was around froty dollars.,not_complaint
+"No, you're not getting it.",complaint
+"I'm trying to close my account, not that.",complaint
+Why wasn't I notified about the price change?,not_complaint
+"Right, that's what I want, to cancel my subscription.",not_complaint
+"That doesn't help, you didn't read my message.",complaint
+"hey, my package hasn't arrived.",not_complaint
+I'm using the mobile app lol,not_complaint
+"listen, not that one, something else entirely.",complaint
+"That was the wrong response, you misunderstood though",complaint
+"Mismatch, that has no link to what I typed.",complaint
+"That's no use to me, it doesn't address my problme.",complaint
+"hey, you got that wrong.",complaint
+"I haven't been able to change my email address, can you help?",not_complaint
+"Brilliant, cheers.",not_complaint
+"No, no, that's not at all what I'm after.",complaint
+alright,not_complaint
+You clearly misread me lol,complaint
+"No, I'm asking how to track my package.",complaint
+I don't recognize this transaction.,not_complaint
+"Yes, the same card as before though",not_complaint
+"I've been trying to sort this out all week, and honestly your last answer finally cleared things up, thanks.",not_complaint
+You've clearly got the wrong end of the stick.,complaint
+That is the opposite of what I asked for please,complaint
+"well, oh come on, that's totally unrelated.",complaint
+"so hmm, that's way off from what I wanted.",complaint
+"No, not cancel my subscription. I want to add a payment method.",complaint
+Thta's not what I'm trying to do.,complaint
+"well, nobody has called me back.",not_complaint
+"That is off tpoic, you missed my question.",complaint
+okay that's not what I meant.,complaint
+"well, I can't say for sure.",not_complaint
+"listen, sorry to be difficult, but I really didn't ask about that, I asked about something different.",complaint
+"No, I'm not a preimum member.",not_complaint
+I dind't want that option.,complaint
+That isn't even related to my rqeuest.,complaint
+There's an error code on my screen and I don't know what it means.,not_complaint
+I've told you twice now what the problem is and you still haven't understood it thanks,complaint
+That wasn't what I was asking for.,complaint
+"Not bad, thanks.",not_complaint
+"well, don't worry about it.",not_complaint
+"Nice, that was quikc.",not_complaint
+Are you even listening to me?,complaint
+What's the fastest way to book an appointment?,not_complaint
+That isn't even related to my request though,complaint
+"Okay, makes sense.",not_complaint
+Are you even listening to me right now,complaint
+No complaints here lol,not_complaint
+I have no complaints about the service.,not_complaint
+"Yes please, go ahead and download my invoice.",not_complaint
+No worries at all.,not_complaint
+ok so right on.,not_complaint
+"Hmm, I'm not certain.",not_complaint
+"hmm, nope, not that.",complaint
+"hey, that answer is for a different request.",complaint
+"hmm, no problem, I understand.",not_complaint
+"Honestly, I was expecting you to pick up on my request and instead you went off on a tangent.",complaint
+"Pretty useless response, honestly.",complaint
+"I'd like to reset my password, no rush.",not_complaint
+"Hold on, you've got the wrong idea here.",complaint
+"Yes, that's it, I need to reset my password.",not_complaint
+I never asked about that.,complaint
+What I actually want is to close my account.,complaint
+can I ask something else?,not_complaint
+I'd like to check my account balance.,not_complaint
+"Good, please upgrade my plan now.",not_complaint
+My order number is 48213.,not_complaint
+That did the trikc.,not_complaint
+"Wrong, I want to track my package.",complaint
+yeah looks good to me.,not_complaint
+My phone number is 555 0123.,not_complaint
+This is usleess!,complaint
+Thta's off the mark.,complaint
+"Awful answer, you're off track.",complaint
+"That reply is wrong, so please fix it.",complaint
+"hmm, hmm",not_complaint
+That's not what I'm trying to do.,complaint
+"listen, that's not what I meant, I need to check my order status.",complaint
+Why are you trying to track my package? I said reschedule my appointment.,complaint
+Let me say it diffeerntly.,complaint
+There's an erorr code on my screen and I don't know what it means.,not_complaint
+Nope.,complaint
+I wasn't talikng about that at all.,complaint
+"Actually, I meant to talk to a human agent.",complaint
+I said I want to ugprade my plan.,complaint
+How do I upgrade my plan?,not_complaint
+"You misunderstood, I'd like to change my email address.",complaint
+"No, you're not getting it thanks",complaint
+I need to book an appointment but I don't have my account number.,not_complaint
+okay wrong topic.,complaint
+"I don't want to wait, can I upgrade my plan now?",not_complaint
+"Not a problem, take your time.",not_complaint
+I have no idea what my odrer number is.,not_complaint
+"I meant to track my package, not to reset my password.",complaint
+"Got it, thanks though",not_complaint
+"Yes please, go ahead and get a refund.",not_complaint
+"Sorry, you misread that. I want to update my billing address.",complaint
+I think it was two weeks ago thanks,not_complaint
+I'm using the mobile app.,not_complaint
+"um that was the wrong response, you misunderstood.",complaint
+Wrong though,complaint
+"This product is terrible, I want to return it please",not_complaint
+"Nope, that's all I nedeed.",not_complaint
+so no further questions.,not_complaint
+"listen, I'm not trying to change my email address, I need to book an appointment.",not_complaint
+um tell me a joke,not_complaint
+I think the system misunderstood.,complaint
+okay you haven't understood a word I said.,complaint
+"so sorry, but that doesn't match my request.",complaint
+No futrher questions.,not_complaint
+I said I want to cancel my subscription.,complaint
+so tell me a joke,not_complaint
+"Don't check my account balance yet, first tell me what it costs.",not_complaint
+Why are you trying to check my order status? I said talk to a human agent.,complaint
+What I actually want is to check my order status.,complaint
+"well, how do I check my order status?",not_complaint
+The charge on my statement doesn't look right though,not_complaint
+"well, great job.",not_complaint
+"It's not about that, it's about something else.",complaint
+That wasn't my question right now,complaint
+"yeah I wasn't asking to check my account balance, I want to book an appointment.",complaint
+I'd like to reschedule my appointment.,not_complaint
+"I can't talk to a human agent online, can you do it for me?",not_complaint
+"hmm, I need to book an appointment but I don't have my account number.",not_complaint
+"That's very kind of you, the answer was just what I needed and I appreciate the quick reply.",not_complaint
+I didn't receive my refund.,not_complaint
+"well, not even close, I said something else.",complaint
+That's not even close.,complaint
+"ok so this product is terrible, I want to return it.",not_complaint
+um what can you do?,not_complaint
+"You went with upgrade my plan, which is wrong, I want to get a refund.",complaint
+"Exactly, I want to reset my password.",not_complaint
+The account is under my wife's name.,not_complaint
+um no worries at all.,not_complaint
+It was on March 3rd.,not_complaint
+"That's helpful, thanks a lot.",not_complaint
+"well, that's not what I meant.",complaint
+"hmm, no, don't do that, I wanted something else.",complaint
+I see,not_complaint
+Can I check my order status without calling anyone?,not_complaint
+I have no idea what my order number is though,not_complaint
+"um excellent, exactly what I was hoping for.",not_complaint
+"listen, you clearly misread me.",complaint
+That was'nt what I was asking for.,complaint
+"Not that one, something else entirely though",complaint
+"Super, thanks for the help.",not_complaint
+Tha'ts a different thing altogether.,complaint
+That's off the mark please,complaint
+I'm not able to reset my password.,not_complaint
+"Nothing wrnog with that, sounds good.",not_complaint
+That response belongs to a completely different conversation though,complaint
+That has nothing to do with my issue thanks,complaint
+That's not what I'm tyring to do.,complaint
+"Please try again, that was wrong lol",complaint
+Can I reset my password without calling anyone?,not_complaint
+It doesn't let me upload my documents.,not_complaint
+so what's the weather like tomorrow?,not_complaint
+I never asked about that thanks,complaint
+who are you?,not_complaint
+"No, I didn't use a coupon.",not_complaint
+"I can't believe how fast that was, thank you!",not_complaint
+No issues so far.,not_complaint
+"I'm not trying to update my billing address, I need to reschedule my appointment please",not_complaint
+I think it was two weeks ago.,not_complaint
+um hello,not_complaint
+yeah I live in Kochi.,not_complaint
+"yeah hmm, that's way off from what I wanted.",complaint
+"well, it's not that, try again.",complaint
+"I explained that I was locked out for two days and you keep giving me billing info, that's not what I need.",complaint
+"Right, that's what I want, to update my billing address lol",not_complaint
+"I'm not asking for that, please listen though",complaint
+"well, I can't recall right now.",not_complaint
+That's the one.,not_complaint
+ok so this is useless!,complaint
+I want to upgrade my plan.,not_complaint
+Unfortunately that's not what I was hoping for.,complaint
+"No, that's the wrong department, not what I asked.",complaint
+"I don't want that, I wnated something different.",complaint
+"No, I haven't received any email yet.",not_complaint
+"I don't want that, I wanted something different.",complaint
+You misundrestood me.,complaint
+It's the Visa ending 4242.,not_complaint
+The website keeps crashing when I log in.,not_complaint
+"No, I'm asking how to reset my password.",complaint
+so the charge on my statement doesn't look right.,not_complaint
+"No, you've been very helpful.",not_complaint
+so I can't find my invoice.,not_complaint
+"You gave me the reschedule my appointment option, but I need to talk to a human agent.",complaint
+"Totally wrong, try once more.",complaint
+What I actually want is to cancel my subscription.,complaint
+yeah I wasn't asking about that.,complaint
+Seriously? That's the wrong thing.,complaint
+I can't say for sure thanks,not_complaint
+"um that's no use to me, it doesn't address my problem.",complaint
+It's not urgetn.,not_complaint
+"ok so nope, that's not what I'm after.",complaint
+"I meant to track my package, not to reest my password.",complaint
+"Hmm, I'm not certain thanks",not_complaint
+"hey, please try again, that was wrong.",complaint
+That's incorrect.,complaint
+I can't log into my account.,not_complaint
+"Yes, that's my address.",not_complaint
+That's not the problem I described thanks,complaint
+testing,not_complaint
+"Please try again, that was wrong though",complaint
+The delivery was late and the box is daamged.,not_complaint
+um ok,not_complaint
+That did the trick.,not_complaint
+No further questions.,not_complaint
+"listen, you're not listening, are you?",complaint
+I said I want to talk to a human agent.,complaint
+ok thanks,not_complaint
+interesting,not_complaint
+"You gave me the upgrade my plan option, but I need to cancel my subscription.",complaint
+I did'nt ask for that.,complaint
+Why are you trying to change my email address? I said book an appointment.,complaint
+"No, that's exactly right.",not_complaint
+My usenrame is sam_k.,not_complaint
+"Never mind the earlier question, this answer covers it.",not_complaint
+That's right.,not_complaint
+You completely missed the point lol,complaint
+That's off the mark.,complaint
+"This is frustrating, that's the wrong action.",complaint
+"hey, unfortunately that's not what I was hoping for.",complaint
+That's the wrong answer right now,complaint
+"Ttoally wrong, try once more.",complaint
+"well, incorrect. Please redo that.",complaint
+"listen, what I actually want is to add a payment method.",complaint
+I ordered it last Tuesday lol,not_complaint
+ok so I'm not sure how to update my billing address.,not_complaint
+Right on.,not_complaint
+Nice one.,not_complaint
+Why did you think I wanted to book an appointment? I need to get a refund.,complaint
+yeah my phone number is 555 0123.,not_complaint
+"I'm not in a hurry and I'll check back tomorrow, no stress.",not_complaint
+one moment please,not_complaint
+"That isn't helpful, and it isn't related to my message.",complaint
+"Ah, that makes sense now lol",not_complaint
+hi there thanks,not_complaint
+"I'm not asking for that, please listen lol",complaint
+"hey, that's helpful, thanks a lot.",not_complaint
+"hmm, can you speak more simply?",not_complaint
+"I'm not asking for that, please listen.",complaint
+"Sorry, I think you misread my message right now",complaint
+I'm not sure how to update my billing address.,not_complaint
+"My order is worng, they sent the wrong size.",not_complaint
+"Yes, that's it, I need to download my invoice.",not_complaint
+"Yep, go aheda.",not_complaint
+My account got locked and I can't get in thanks,not_complaint
+"hey, yes please.",not_complaint
+"hmm, nothing to add, that covers it.",not_complaint
+"um it's a gift, so no gift receipt.",not_complaint
+"Exactly, I want to download my invoice.",not_complaint
+"hey, my coupon isn't working at checkout.",not_complaint
+ok so I can't say for sure.,not_complaint
+"Ugh, you keep getting this wrong.",complaint
+"You misunderstood, I'd like to track my package.",complaint
+Gotcha.,not_complaint
+"That sounds like you're helping me check my account balance, but I want to update my billing address.",complaint
+"No, you've misunderstood.",complaint
+I'd like to download my invoice.,not_complaint
+"so I can't talk to a human agent online, can you do it for me?",not_complaint
+so I don't have a second account.,not_complaint
+The tracking page shows nothing.,not_complaint
+"Nothing wrong with that, sounds good.",not_complaint
+"Next, I need to check my order status.",not_complaint
+ok so you've mistaken my request for something else.,complaint
+Wrong again right now,complaint
+"Yes, I understand now, thank you.",not_complaint
+so exactly what I was looking for.,not_complaint
+I have no idea what my order number is.,not_complaint
+"Honestly, I was expecting you to pick up on my request and instead you went off on a tagnent.",complaint
+Please help me cancel my subscription.,not_complaint
+"Yes, I want to talk to a hmuan agent.",not_complaint
+"No, I need something completely different right now",complaint
+lol,not_complaint
+"I meant download my invoice, you got it wrong.",complaint
+"I meant to change my email address, not to download my invoice lol",complaint
+"That's not what I meant, I need to get a refund.",complaint
+I asked for something else entirely.,complaint
+"so yes please, go ahead and upgrade my plan.",not_complaint
+The delivery was to my office.,not_complaint
+okay can you speak more simply?,not_complaint
+My card was declined and I don't know why.,not_complaint
+Bad ansewr.,complaint
+"I'm trynig to close my account, not that.",complaint
+"Not quite, that's not what I need please",complaint
+That's not it. Not at all.,complaint
+"No, not reschedule my appointment. I want to check my order status.",complaint
+"Not quite, that's not what I need.",complaint
+"Cool, that helps.",not_complaint
+"Good, that's what I was after.",not_complaint
+"Sorry to be difficult, but I really didn't ask about that, I asked about something different.",complaint
+I asked for something else entirely thanks,complaint
+"ok so wrong, I want to track my package.",complaint
+"listen, not what I was looking for.",complaint
+"soryr, back now",not_complaint
+Let me try again: I want to get a refund.,complaint
+"No, I'm not a premium member.",not_complaint
+"No, that's the wrong department, not what I asked lol",complaint
+"Sorry, but that doesn't match my request.",complaint
+okay that's incorrect.,complaint
+"yeah I'm getting frustrated, you keep misreading me.",complaint
+I wasn't able to attend my appointment.,not_complaint
+"Mirsead again, wow.",complaint
+"Yes, I want to reschedule my appointment.",not_complaint
+"Exactly, I want to check my account balance.",not_complaint
+"You gave me the check my account balance option, but I need to track my package.",complaint
+"listen, no, not cancel my subscription. I want to add a payment method.",complaint
+No problem.,not_complaint
+I wasn't talking about that at all.,complaint
+I wasn't asking about that lol,complaint
+"um no, don't do that, I wanted something else.",complaint
+"sorry, back now",not_complaint
+"hmm, no, I think that's it for today, thanks a lot.",not_complaint
+can you speak more simply?,not_complaint
+That response belnogs to a completely different conversation.,complaint
+I'm not able to reset my password right now,not_complaint
+"No idea, sorry.",not_complaint
+"Right, that's what I want, to track my package.",not_complaint
+"Good, please reset my password now.",not_complaint
+That's the wrong answer.,complaint
+That's the one please,not_complaint
+"Spot on, thank you thanks",not_complaint
+"Can't complain, that was helpful.",not_complaint
+"Helpful, thanks.",not_complaint
+"well, I never got the confirmation email.",not_complaint
+"That sounds like you're helping me get a refund, but I want to change my email address.",complaint
+That response belongs to a completely different conversation.,complaint
+"listen, I wasn't asking to check my order status, I want to cancel my subscription.",complaint
+"That's not bad, actually pretty good.",not_complaint
+"Yes, that's it, I need to check my order status.",not_complaint
+"Yes please, go ahead and upgrade my plan.",not_complaint
+"okay mismatch, that has no link to what I typed.",complaint
+"ok so that reply is wrong, so please fix it.",complaint
+"I'd like to check my account balance, no rush.",not_complaint
+"listen, bad answer.",complaint
+"um no, no, that's not at all what I'm after.",complaint
+"No, I need something completely different.",complaint
+"Oh come on, that's totally urnelated.",complaint
+"hey, I didn't authorize that payment.",not_complaint
+That's totally off.,complaint
+"well, I don't want this subscription anymore, how do I cancel?",not_complaint
+"Don't apologize, you did great thanks",not_complaint
+"No problem, I undersatnd.",not_complaint
+My account got locked and I can't get in.,not_complaint
+"No, that's okay, thakns.",not_complaint
+"Yes, that's it, I need to download my invoice right now",not_complaint
+No hard feeilngs.,not_complaint
+"Wonderful, that's what I meant.",not_complaint
+The charge on my statement doesn't look right.,not_complaint
+"um yes, that's my address.",not_complaint
+Not bad at all!,not_complaint
+"Don't apologize, you did great though",not_complaint
+Let me say it differently.,complaint
+"listen, I'm not in a hurry and I'll check back tomorrow, no stress.",not_complaint
+"I meant to change my email address, not to download my invoice.",complaint
+"Hmm, I think there's been a mix-up.",complaint
+My phone number is 555 0123 lol,not_complaint
+"No, I'm all set.",not_complaint
+I haven't decided yet.,not_complaint
+That's not helpful at all.,complaint
+"That was the wrong choice, please go back and redo it.",complaint
+Don't send me promotional emails anymore.,not_complaint
+"No, no, that's not at all what I'm after thanks",complaint
+"yeah not quite, that's not what I need.",complaint
+"Not now, maybe later.",not_complaint
+Why are you trying to download my invoice? I said update my billing address.,complaint
+"I'm not trying to close my account, I need to cancel my subscription.",not_complaint
+"hmm, it's the blue one.",not_complaint
+What's the fastest way to get a refund?,not_complaint
+"Yes, that's it, I need to reset my password though",not_complaint
+"Nope, that's all I needed.",not_complaint
+"well, you completely missed the point.",complaint
+"Nope, that's not what I'm after right now",complaint
+"I can't get a refund online, can you do it for me?",not_complaint
+I can't log into my acocunt.,not_complaint
+Why are you trying to book an appointment? I said change my email address.,complaint
+"Not a problem, take your time though",not_complaint
+"Let me rephrase that, you seem confused.",complaint
+"hmm, bad answer.",complaint
+"No, tha'ts not right.",complaint
+"hey, I'd like to download my invoice.",not_complaint
+I didn't want that option.,complaint
+okay I'd like to talk to a human agent.,not_complaint
+"hey, nice, that was quick.",not_complaint
+"Good, please update my billing address now.",not_complaint
+"Oh come on, that's totally unrelated.",complaint
+"Yes that's right, thank you",not_complaint
+Let me say it differently thanks,complaint
+Thank you so much!,not_complaint
+"Great, appreciate it.",not_complaint
+No complanits here.,not_complaint
+"I can't update my billing address online, can you do it for me?",not_complaint
+okay the payment didn't go through yesterday.,not_complaint
+so I don't recognize this transaction.,not_complaint
+It's not urgent.,not_complaint
+"ok so misread again, wow.",complaint
+"yeah I'm frustrated with my internet, it keeps dropping.",not_complaint
+"listen, that doesn't match what I said.",complaint
+"hmm, the charge was around forty dollars.",not_complaint
+"Fantastic, all sorted.",not_complaint
+"No, I'm asking how to add a payment method though",complaint
+Unfotrunately that's not what I was hoping for.,complaint
+I'd like to update my billing address.,not_complaint
+"Good, please get a refund now.",not_complaint
+Are you even listneing to me?,complaint
+"hmm, that is the opposite of what I asked for.",complaint
+"Nothing to add, that covers it.",not_complaint
+"Not sure yet, let me tihnk.",not_complaint
+"No, that's okay, thanks.",not_complaint
+"Exactly, I want to get a refund.",not_complaint
+so that's totally off.,complaint
+"I have explained my request very clearly and you still answered the wrong question, which is really annoying.",complaint
+okay what can you do?,not_complaint
+"Perfect, that is correct.",not_complaint
+I don't have a second account.,not_complaint
+can I ask something else lol,not_complaint
+I can't say for sure.,not_complaint
+I can't find my invoice.,not_complaint
+oh nice,not_complaint
+You haven't understood a word I said thanks,complaint
+"ok so awesome, thanks.",not_complaint
+"um I'm not happy with my current plan, can I switch?",not_complaint
+"Not sure yet, let me think.",not_complaint
+okay I think you misheard me.,complaint
+hello again,not_complaint
+"listen, not at the moment, thanks.",not_complaint

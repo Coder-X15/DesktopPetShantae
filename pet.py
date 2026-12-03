@@ -2,12 +2,12 @@ from PySide6 import QtWidgets, QtCore, QtGui, QtAsyncio
 import json
 import sys
 import random
-import pathlib
 import os
-import joblib
 from utils import preprocess
-import numpy as np
+import torch
 from gensim.models import KeyedVectors
+from reward_fn_train import RewardFn, reward_from_probability
+from reinforce import ReinforcePolicyAgent
 from pathlib import Path
 import dotenv
 import cohere
@@ -19,7 +19,12 @@ dotenv.load_dotenv()
 EMBEDDING_SIZE = 50
 wv = KeyedVectors.load(os.path.join(Path(__file__).resolve().parent, 'vectors.wordvectors'))
 idx2class = ['butt_wiggle', 'chat', 'dance']
-model = joblib.load(os.path.join(Path(__file__).resolve().parent, 'mlp.joblib'))
+intent_clf = ReinforcePolicyAgent()
+valuefn = RewardFn()
+valuefn.load_state_dict(
+    torch.load(os.path.join(Path(__file__).resolve().parent, "value_function.pth"), map_location='cpu')
+)
+valuefn.eval()
 client = cohere.ClientV2(api_key=os.getenv("COHERE_API_KEY")) # initialise cohere client
 summary_path = os.path.join(Path(__file__).resolve().parent, 'summary.txt')
 messages = [
@@ -93,22 +98,23 @@ def load_meta(path : str) -> dict[str, list]:
         data = json.load(fp)
     return data
 
-def sentence_embedding(sentence : str) -> np.ndarray:
+def sentence_embedding(sentence : str) -> torch.Tensor:
     ''' generates sentence embeddings '''
     tokens = preprocess(sentence)
-    result = np.zeros((EMBEDDING_SIZE,))
     counter = 0
+    result = torch.zeros((EMBEDDING_SIZE,))
     for token in tokens:
-        value = np.pi/2**(counter//2)
+        value = torch.tensor([torch.pi/2**(counter//2)])
         if counter % 2 == 0:
-            value =np.sin(value)
+            value = torch.sin(value).item()
         else:
-            value =np.cos(value)
-        offset =np.full((EMBEDDING_SIZE,), value)
+            value = torch.cos(value).item()
+        offset = torch.full((EMBEDDING_SIZE,), value)
         try:
-            result = np.vstack([result, offset * (-1)**counter + wv[token]])
-        except:
-            result = np.vstack([result, offset * (-1)**counter])
+            result = torch.vstack([result, offset * (-1)**counter + wv[token]])
+        except KeyError:
+            result = torch.vstack([result, offset * (-1)**counter])
+        counter += 1
     return result.sum(axis=0)
 
 async def chatRequest(text: str) -> str:
@@ -280,9 +286,7 @@ class DesktopAssistant(QtWidgets.QWidget):
         self.chat_hide_timer.stop()
         self.textbox.clear()
         self.chat_bubble.show()
-        embedding = sentence_embedding(text)
-        embedding = embedding.reshape((1, embedding.shape[0]))
-        idx = model.predict(embedding)[0]
+        idx = intent_clf.predict(text)
         self.intent = idx2class[idx]
         if self.intent == 'butt_wiggle':
             self.chat_bubble.setText(random.choice(self.butt_wiggle_dialogues))
@@ -312,6 +316,11 @@ class DesktopAssistant(QtWidgets.QWidget):
             self.next_animation()
             self.chat_bubble.adjustSize()
             self.chat_task = asyncio.create_task(self._generate_reply(text))
+
+        embeddings = sentence_embedding(text)
+        with torch.inference_mode():
+            not_complaint_probability = valuefn(embeddings).item()
+        intent_clf.reinforce(reward_from_probability(not_complaint_probability))
 
     async def _generate_reply(self, text: str) -> None:
         try:
@@ -402,6 +411,8 @@ class DesktopAssistant(QtWidgets.QWidget):
         self._closing = True
         self.exit_button.setEnabled(False)
         self.textbox.setEnabled(False)
+        intent_clf.update_policy()
+        intent_clf.save()
         if self.chat_task and not self.chat_task.done():
             self.chat_bubble.setText("Saving your conversation...")
             self.chat_bubble.adjustSize()
