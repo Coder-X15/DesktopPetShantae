@@ -6,12 +6,24 @@ import os
 from utils import preprocess
 import torch
 from gensim.models import KeyedVectors
-from reward_fn_train import RewardFn, reward_from_probability
+from reward_fn_train import reward_from_probability #, RewardFn
 from reinforce import ReinforcePolicyAgent
 from pathlib import Path
 import dotenv
 import cohere
 import asyncio
+import re
+import playsound
+
+class RewardFn(torch.nn.Module):
+    # dummy reward function module
+    # just to test out of my hypothesis for a critic like this works
+    def __init__(self):
+        super().__init__()
+
+    def forward(self, x : str) -> torch.Tensor:
+        count = len(re.findall(r'\bnot?\b', x, re.IGNORECASE)) + 1
+        return torch.tensor([1/count])
 
 
 # == GLOBALS == #
@@ -21,9 +33,9 @@ wv = KeyedVectors.load(os.path.join(Path(__file__).resolve().parent, 'vectors.wo
 idx2class = ['butt_wiggle', 'chat', 'dance']
 intent_clf = ReinforcePolicyAgent()
 valuefn = RewardFn()
-valuefn.load_state_dict(
-    torch.load(os.path.join(Path(__file__).resolve().parent, "value_function.pth"), map_location='cpu')
-)
+# valuefn.load_state_dict(
+#     torch.load(os.path.join(Path(__file__).resolve().parent, "value_function.pth"), map_location='cpu')
+# )
 valuefn.eval()
 client = cohere.ClientV2(api_key=os.getenv("COHERE_API_KEY")) # initialise cohere client
 summary_path = os.path.join(Path(__file__).resolve().parent, 'summary.txt')
@@ -200,6 +212,7 @@ class DesktopAssistant(QtWidgets.QWidget):
         self.chat_message_delay = 10 # the time limit for which the chat messages in the bubble will stay
         self.chat_task: asyncio.Task[None] | None = None
         self.summary_task : asyncio.Task[None] | None = None
+        self.dance_music_task : asyncio.Task[None] | None = None
         self.butt_wiggle_dialogues = [
             "Bruhhhh!",
             "Eww, pervert! But I'll do this just for your happiness! >:(",
@@ -319,7 +332,7 @@ class DesktopAssistant(QtWidgets.QWidget):
 
         embeddings = sentence_embedding(text)
         with torch.inference_mode():
-            not_complaint_probability = valuefn(embeddings).item()
+            not_complaint_probability = valuefn(text).item() # valuefn(embeddings).item()
         intent_clf.reinforce(reward_from_probability(not_complaint_probability))
 
     async def _generate_reply(self, text: str) -> None:
@@ -378,6 +391,7 @@ class DesktopAssistant(QtWidgets.QWidget):
         self.movie.start()
 
     def dance(self):
+            # self.dance_music_task =  asyncio.create_task(playsound.playsound())
             self.movie.stop()
             self.gif_counter = 0
             self.current_animation = 'dancing'

@@ -9,7 +9,7 @@ from utils import preprocess
 torch.manual_seed(42)
 
 # === globals for use === #
-SAMPLE_LIMIT = 10 # number of states to sample before policy gradient is computed
+SAMPLE_LIMIT = 5 # number of states to sample before policy gradient is computed
 EMBEDDING_SIZE = 50 # text embedding size
 MODEL_DIR = Path(__file__).resolve().parent
 wv = KeyedVectors.load(str(MODEL_DIR / 'vectors.wordvectors'))
@@ -84,9 +84,10 @@ class ReinforcePolicyAgent:
             self.update_policy()
 
     def update_policy(self) -> None:
+        print("Updating policy...")
         if not self.rewards:
             return
-
+        print("Updating policy...")
         rewards = torch.tensor(self.rewards, dtype=torch.float32)
         log_probs = torch.stack(self.log_probs)
         entropies = torch.stack(self.entropies)
