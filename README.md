@@ -1,6 +1,6 @@
 # Shantae Desktop Pet + Assistant (WIP)
 ![Enjoy some shimies, won't you?](https://i.pinimg.com/originals/2d/b6/0d/2db60d8da1201d149f1c4709f849e462.gif)
-> **NB**: Custom sprite addition has been affected to the recent addition of code. Kindly bear with us till it is resolved.
+> **NB**: Custom sprite addition has been affected due to the recent addition of code. Kindly bear with us till it is resolved.
 
 ## Motivation
 Well, why don't you let your desktop pet do a bit of a wiggle or whatever when you ask it to, apart from helping you with stuff?
