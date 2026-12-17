@@ -291,8 +291,6 @@ class DesktopAssistant(QtWidgets.QWidget):
         if self.has_prev_prediction:
             embeddings = (sentence_embedding(text).float() - reward_mean) / reward_std
             probability_vector = valuefn.predict_proba(embeddings.unsqueeze(0))[0]
-            probability_vector = probability_vector/probability_vector.sum()
-            print(probability_vector)
             intent_clf.reinforce(reward_from_probability(probability_vector))
 
         idx = intent_clf.predict(text)
