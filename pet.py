@@ -6,7 +6,7 @@ import os
 from utils import preprocess
 import torch
 from gensim.models import KeyedVectors
-from reward_fn_train import reward_from_probability #, RewardFn
+from reward_fn_train import reward_from_probability, load_reward_model
 from reinforce import ReinforcePolicyAgent
 from pathlib import Path
 import dotenv
@@ -15,16 +15,6 @@ import asyncio
 import re
 import playsound
 
-class RewardFn(torch.nn.Module):
-    # dummy reward function module
-    # just to test out of my hypothesis for a critic like this works
-    def __init__(self):
-        super().__init__()
-
-    def forward(self, x : str) -> torch.Tensor:
-        count = len(re.findall(r'\bnot?\b', x, re.IGNORECASE)) + 1
-        return torch.tensor([1/count])
-
 
 # == GLOBALS == #
 dotenv.load_dotenv()
@@ -32,11 +22,7 @@ EMBEDDING_SIZE = 50
 wv = KeyedVectors.load(os.path.join(Path(__file__).resolve().parent, 'vectors.wordvectors'))
 idx2class = ['butt_wiggle', 'chat', 'dance']
 intent_clf = ReinforcePolicyAgent()
-valuefn = RewardFn()
-# valuefn.load_state_dict(
-#     torch.load(os.path.join(Path(__file__).resolve().parent, "value_function.pth"), map_location='cpu')
-# )
-valuefn.eval()
+valuefn, reward_mean, reward_std = load_reward_model(device='cpu')   # frozen, eval mode
 client = cohere.ClientV2(api_key=os.getenv("COHERE_API_KEY")) # initialise cohere client
 summary_path = os.path.join(Path(__file__).resolve().parent, 'summary.txt')
 messages = [
@@ -209,6 +195,7 @@ class DesktopAssistant(QtWidgets.QWidget):
         self.gif_counter = 0 # counter to control animation choice
         self.current_animation = 'loading' # current animation pointer
         self.intent = 'chat' # the initial intent
+        self.has_prev_prediction = False   # True once there is a prediction waiting for its reward
         self.chat_message_delay = 10 # the time limit for which the chat messages in the bubble will stay
         self.chat_task: asyncio.Task[None] | None = None
         self.summary_task : asyncio.Task[None] | None = None
@@ -299,7 +286,17 @@ class DesktopAssistant(QtWidgets.QWidget):
         self.chat_hide_timer.stop()
         self.textbox.clear()
         self.chat_bubble.show()
+
+        # this message is the user's reaction to the PREVIOUS prediction, so reward that one
+        if self.has_prev_prediction:
+            embeddings = (sentence_embedding(text).float() - reward_mean) / reward_std
+            probability_vector = valuefn.predict_proba(embeddings.unsqueeze(0))[0]
+            probability_vector = probability_vector/probability_vector.sum()
+            print(probability_vector)
+            intent_clf.reinforce(reward_from_probability(probability_vector))
+
         idx = intent_clf.predict(text)
+        self.has_prev_prediction = True
         self.intent = idx2class[idx]
         if self.intent == 'butt_wiggle':
             self.chat_bubble.setText(random.choice(self.butt_wiggle_dialogues))
@@ -329,11 +326,6 @@ class DesktopAssistant(QtWidgets.QWidget):
             self.next_animation()
             self.chat_bubble.adjustSize()
             self.chat_task = asyncio.create_task(self._generate_reply(text))
-
-        embeddings = sentence_embedding(text)
-        with torch.inference_mode():
-            not_complaint_probability = valuefn(text).item() # valuefn(embeddings).item()
-        intent_clf.reinforce(reward_from_probability(not_complaint_probability))
 
     async def _generate_reply(self, text: str) -> None:
         try:

@@ -1,212 +1,242 @@
-# script to train reward function MLP
+# script to train the reward function MLP (3-class: neutral / positive / negative)
+import copy
+import random
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
 import torch
 import torch.nn as nn
-import torch.utils.data as data
 import torch.optim as optim
-from utils import preprocess
+import torch.utils.data as data
 from gensim.models import KeyedVectors
 from gensim.models.fasttext import FastTextKeyedVectors
-import os
-from pathlib import Path
 from sklearn.metrics import classification_report, confusion_matrix
-import pandas as pd
-import numpy as np
-import random
+
+from utils import preprocess
+
+HERE = Path(__file__).resolve().parent
+wv: FastTextKeyedVectors = KeyedVectors.load(str(HERE / 'vectors.wordvectors'))
+
+EMBEDDING_SIZE = 50
+CLASS_NAMES = ['neutral', 'positive', 'negative']           # index order = model output order
+LABEL_TO_INDEX = {name: i for i, name in enumerate(CLASS_NAMES)}
+HIDDEN_SIZE = 64
+
+DATASET_PATH = 'datasets/reward_dataset.csv'
+PROBE_PATH = 'datasets/negation_probe_set_3class.csv'       # optional, skipped if missing
+CHECKPOINT_PATH = HERE / 'value_function.pth'
 
 
-wv : FastTextKeyedVectors = KeyedVectors.load(os.path.join(Path(__file__).resolve().parent, 'vectors.wordvectors'))
-
-EMBEDDING_SIZE=50
-LABEL_TO_TARGET = {'complaint': 0, 'not_complaint': 1}
-
-def sentence_embedding(sentence : str) -> torch.Tensor:
+# --------------------------------------------------------------------------- embeddings (unchanged logic)
+def sentence_embedding(sentence: str) -> torch.Tensor:
     ''' generates sentence embeddings '''
     tokens = preprocess(sentence)
     counter = 0
     result = torch.zeros((EMBEDDING_SIZE,))
+    if not tokens:                       # guard: empty sentence would make .sum(axis=0) return a scalar
+        return result
     for token in tokens:
-        value = torch.tensor([torch.pi/2**(counter//2)])
+        value = torch.tensor([torch.pi / 2 ** (counter // 2)])
         if counter % 2 == 0:
             value = torch.sin(value).item()
         else:
             value = torch.cos(value).item()
         offset = torch.full((EMBEDDING_SIZE,), value)
         try:
-            result = torch.vstack([result, offset * (-1)**counter + wv[token]])
+            result = torch.vstack([result, offset * (-1) ** counter + wv[token]])
         except KeyError:
-            result = torch.vstack([result, offset * (-1)**counter])
+            result = torch.vstack([result, offset * (-1) ** counter])
         counter += 1
     return result.sum(axis=0)
 
-def load_dataset(path: str) -> tuple[data.DataLoader, data.DataLoader, data.DataLoader]:
-    ''' loads dataset, splits into train, validation and test split '''
-    fp = os.path.join(Path(__file__).resolve().parent, path)
-    df = pd.read_csv(fp)
-    labels = df['label'].map(LABEL_TO_TARGET)
-    if labels.isna().any():
-        unknown = sorted(df.loc[labels.isna(), 'label'].dropna().unique())
+
+# --------------------------------------------------------------------------- data
+def load_dataset(path: str, batch_size: int = 32, seed: int = 42):
+    ''' loads the CSV, splits 80/10/10, standardises with TRAIN statistics only.
+        returns: train_dl, val_dl, test_dl, mean, std '''
+    df = pd.read_csv(HERE / path).dropna(subset=['text', 'label'])
+    unknown = sorted(set(df['label']) - set(LABEL_TO_INDEX))
+    if unknown:
         raise ValueError(f"Unknown reward labels: {unknown}")
-    df['label'] = labels.astype(np.int64)
-    y = torch.tensor(df['label'].to_numpy())
-    X = torch.vstack([sentence_embedding(x) for x in df['text']])
-    tensor_dataset = data.TensorDataset(X, y)
 
-    seed = torch.Generator().manual_seed(42)
-    train_split, val_split, test_split = data.random_split(
-        tensor_dataset,
-        lengths=[0.8, 0.1, 0.1],
-        generator=seed
-    )
+    y = torch.tensor([LABEL_TO_INDEX[l] for l in df['label']], dtype=torch.long)
+    X = torch.vstack([sentence_embedding(t) for t in df['text']]).float()
 
-    train_dl, val_dl, test_dl = [data.DataLoader(x) for x in [train_split, val_split, test_split]]
-    return train_dl, val_dl, test_dl
+    g = torch.Generator().manual_seed(seed)
+    perm = torch.randperm(len(X), generator=g)
+    n_train, n_val = int(0.8 * len(X)), int(0.1 * len(X))
+    tr, va, te = perm[:n_train], perm[n_train:n_train + n_val], perm[n_train + n_val:]
+
+    # summed embeddings scale with sentence length, so standardise (train stats only, no leakage)
+    mean = X[tr].mean(dim=0)
+    std = X[tr].std(dim=0).clamp_min(1e-6)
+    X = (X - mean) / std
+
+    def make(idx, shuffle):
+        return data.DataLoader(data.TensorDataset(X[idx], y[idx]), batch_size=batch_size, shuffle=shuffle)
+
+    print("split sizes (train/val/test):", len(tr), len(va), len(te))
+    for name, idx in [("train", tr), ("val", va), ("test", te)]:
+        counts = torch.bincount(y[idx], minlength=3).tolist()
+        print(f"  {name} class counts {dict(zip(CLASS_NAMES, counts))}")
+    return make(tr, True), make(va, False), make(te, False), mean, std
 
 
-
+# --------------------------------------------------------------------------- model
 class RewardFn(nn.Module):
+    ''' 3-class MLP. forward() returns raw LOGITS; use predict_proba() for probabilities. '''
 
-    def __init__(self) -> None:
-        ''' constructor '''
+    def __init__(self, in_dim: int = EMBEDDING_SIZE, hidden: int = HIDDEN_SIZE,
+                 n_classes: int = 3, dropout: float = 0.1) -> None:
         super().__init__()
-        self.l1 = nn.Linear(50, 5)
-        # self.l2 = nn.Sigmoid()
-        # # self.l3 = nn.Linear(5, 5)
-        self.l4 = nn.Tanh()
-        self.l5 = nn.Linear(5, 1)
-        self.l6 = nn.Sigmoid()
-    
-    def forward(self, x : torch.Tensor) -> torch.Tensor:
-        ''' forward feeding '''
-        x = self.l1(x)  # (1, 100) -> (1, 100)
-        # x = self.l2(x)
-        # x = self.l3(x)  # (1, 100) -> (1, 30)  <-- Likely missing or overwritten
-        x = self.l4(x)
-        x = self.l5(x)  # (1, 30)  -> (1, 1)
-        x = self.l6(x)
-        return x
+        self.net = nn.Sequential(
+            nn.Linear(in_dim, hidden),
+            nn.Tanh(),
+            nn.Dropout(dropout),
+            nn.Linear(hidden, n_classes),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.net(x)
+
+    @torch.no_grad()
+    def predict_proba(self, x: torch.Tensor) -> torch.Tensor:
+        self.eval()
+        return torch.softmax(self(x), dim=-1)
 
 
-def train(
-        n_epochs : int,
-        train_dataloader : torch.utils.data.DataLoader,
-        val_dataloader : torch.utils.data.DataLoader,
-        model : nn.Module,
-        device: torch.DeviceObjType,
-        optimizer : optim.Optimizer,
-        loss_function : nn.Module
-        ):
-    ''' trains the model for n epochs using the given dataset'''
-    for i in range(n_epochs):
-        running_loss = 0.0 # to calculate epoch loss
-
-        model.train()
-
-        for inputs, targets in train_dataloader:
-
-            inputs = inputs.to(device)
-            targets = targets.to(device=device, dtype=torch.float32).view(-1, 1)
-
-            # core steps
-            optimizer.zero_grad() # reset gradients
-            outputs = model(inputs) # compute prediction
-            loss = loss_function(outputs, targets) # compute loss
-            loss.backward() # compute gradients
-            optimizer.step() # update weights
-
-            # loss.item() is always an average for the supplied batch, so
-            # we scale up the loss item by the batch size to get the total
-            # loss in that step
-            running_loss +=  loss.item() * inputs.size(0)
-
-        epoch_loss = running_loss / len(train_dataloader.dataset)
-
-        # logging
-        print(f"Epoch {i} loss: ", epoch_loss, end=" ")
-        evaluate(val_dataloader, model, device, loss_function)
-
-def evaluate(
-        dataloader : torch.utils.data.DataLoader,
-        model : nn.Module,
-        device: torch.DeviceObjType,
-        loss_function : nn.Module
-    ):
-    ''' runs evals on the given dataloader '''
-    model.eval()
-    val_loss = 0.0
-    with torch.no_grad():
+# --------------------------------------------------------------------------- training / evaluation
+def run_epoch(model, dataloader, device, loss_function, optimizer=None):
+    ''' one pass over a dataloader. trains if an optimizer is given, otherwise evaluates. '''
+    training = optimizer is not None
+    model.train(training)
+    total_loss, correct, n = 0.0, 0, 0
+    with torch.enable_grad() if training else torch.no_grad():
         for inputs, targets in dataloader:
-            inputs = inputs.to(device)
-            targets = targets.to(device=device, dtype=torch.float32).view(-1, 1)
-            outputs = model(inputs)
-            loss = loss_function(outputs, targets)
-            val_loss += loss.item() * inputs.size(0)
+            inputs, targets = inputs.to(device), targets.to(device)
+            logits = model(inputs)
+            loss = loss_function(logits, targets)
+            if training:
+                optimizer.zero_grad()
+                loss.backward()
+                optimizer.step()
+            total_loss += loss.item() * inputs.size(0)       # loss.item() is a batch mean -> scale back up
+            correct += (logits.argmax(dim=1) == targets).sum().item()
+            n += inputs.size(0)
+    return total_loss / n, correct / n
 
-        val_loss /= len(dataloader.dataset)
-        print("Validation loss: ", val_loss)
+
+def train(n_epochs, train_dataloader, val_dataloader, model, device, optimizer, loss_function, patience=15):
+    ''' trains with early stopping on validation loss; restores the best weights at the end. '''
+    best_val, best_state, bad_epochs = float('inf'), copy.deepcopy(model.state_dict()), 0
+    for epoch in range(n_epochs):
+        tr_loss, tr_acc = run_epoch(model, train_dataloader, device, loss_function, optimizer)
+        va_loss, va_acc = run_epoch(model, val_dataloader, device, loss_function)
+        print(f"Epoch {epoch:3d} | train loss {tr_loss:.4f} acc {tr_acc:.3f} | val loss {va_loss:.4f} acc {va_acc:.3f}")
+
+        if va_loss < best_val - 1e-4:
+            best_val, best_state, bad_epochs = va_loss, copy.deepcopy(model.state_dict()), 0
+        else:
+            bad_epochs += 1
+            if bad_epochs >= patience:
+                print(f"Early stopping at epoch {epoch} (best val loss {best_val:.4f})")
+                break
+    model.load_state_dict(best_state)
+    return model
+
+
+@torch.no_grad()
+def predict_all(model, dataloader, device):
+    ''' per-sample predictions and targets (argmax is taken per row, dim=1) '''
+    model.eval()
+    preds, trues = [], []
+    for inputs, targets in dataloader:
+        logits = model(inputs.to(device))
+        preds.extend(logits.argmax(dim=1).cpu().tolist())
+        trues.extend(targets.tolist())
+    return trues, preds
+
+
+@torch.no_grad()
+def evaluate_probe(model, mean, std, device, path: str = PROBE_PATH):
+    ''' runs the hand-written negation minimal-pair probe set, if present '''
+    fp = HERE / path
+    if not fp.exists():
+        print(f"\n(probe set not found at {fp}, skipping)")
+        return
+    df = pd.read_csv(fp)
+    X = torch.vstack([sentence_embedding(t) for t in df['text']]).float()
+    X = (X - mean) / std
+    probs = model.predict_proba(X.to(device)).cpu()
+    preds = probs.argmax(dim=1)
+    y = torch.tensor([LABEL_TO_INDEX[l] for l in df['label']])
+    acc = (preds == y).float().mean().item()
+    print(f"\nProbe set accuracy: {acc:.3f} ({int((preds == y).sum())}/{len(df)})")
+    for i in torch.nonzero(preds != y).flatten().tolist():
+        print(f"  [{df['group'][i]}] expected {df['label'][i]:8s} got {CLASS_NAMES[preds[i]]:8s} | {df['text'][i]}")
+
+
+# --------------------------------------------------------------------------- reward mapping + inference helpers
+def reward_from_probability(proba_vec: torch.Tensor) -> float:
+    ''' proba_vec = [P(neutral), P(positive), P(negative)] -> soft reward in [-1, 1].
+        near 0 when the follow-up is neutral, so it also works as a "skip update" signal. '''
+    if not torch.isclose(proba_vec.sum(), torch.tensor(1.0, device=proba_vec.device), atol=1e-3):
+        raise ValueError("expected a probability vector that sums to 1")
+    return float(proba_vec[LABEL_TO_INDEX['positive']] - proba_vec[LABEL_TO_INDEX['negative']])
+
+
+def load_reward_model(path=CHECKPOINT_PATH, device='cpu'):
+    ''' loads the frozen reward model together with its normalisation statistics '''
+    ckpt = torch.load(path, map_location=device, weights_only=True)
+    model = RewardFn(hidden=ckpt['hidden']).to(device)
+    model.load_state_dict(ckpt['state_dict'])
+    model.eval()
+    for p in model.parameters():
+        p.requires_grad_(False)                            # frozen
+    return model, ckpt['mean'].to(device), ckpt['std'].to(device)
+
+
+@torch.no_grad()
+def score_sentence(model, mean, std, sentence: str, device='cpu'):
+    ''' returns (reward, probabilities) for one follow-up message '''
+    x = (sentence_embedding(sentence).float().to(device) - mean) / std
+    proba = model.predict_proba(x.unsqueeze(0))[0]
+    return reward_from_probability(proba), proba
+
 
 def set_global_seed(seed: int = 42):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)  # Ensures all GPUs are seeded
-    
-    # Optional: Forces deterministic CUDA operations (may reduce training speed)
+    torch.cuda.manual_seed_all(seed)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
 
 
-def reward_from_probability(not_complaint_probability: float) -> int:
-    """Map the model's P(not_complaint) output to the requested policy reward."""
-    if not 0.0 <= not_complaint_probability <= 1.0:
-        raise ValueError("not_complaint_probability must be between 0 and 1.")
-    return 1 if not_complaint_probability >= 0.5 else -1
-
-
+# --------------------------------------------------------------------------- main
 if __name__ == "__main__":
     set_global_seed(42)
     device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
+
+    train_dl, val_dl, test_dl, mean, std = load_dataset(DATASET_PATH)
+
     model = RewardFn().to(device)
-    train_dl, val_dl, test_dl = load_dataset('datasets/reward_dataset.csv')
+    optimizer = optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
+    loss_function = nn.CrossEntropyLoss()            # expects logits + class-index targets
 
-    # dataset stats
-    _, y = train_dl.dataset.dataset.tensors
-    y = y[train_dl.dataset.indices]
-    print("Train stats: no. of 1's = ", len(y[y == 1]), " and 0's = ", len(y[y == 0]))
-    _, y = val_dl.dataset.dataset.tensors
-    y = y[val_dl.dataset.indices]
-    print("Validation stats: no. of 1's = ", len(y[y == 1]), " and 0's = ", len(y[y == 0]))
-    _, y = test_dl.dataset.dataset.tensors
-    y = y[test_dl.dataset.indices]
-    print("Test stats: no. of 1's = ", len(y[y == 1]), " and 0's = ", len(y[y == 0]))
-    optimizer = optim.AdamW(model.parameters(), lr=5e-4)
-    # optimizer = optim.SGD(model.parameters(), lr = 0.05)
-    loss = torch.nn.BCELoss()
+    model = train(n_epochs=300, train_dataloader=train_dl, val_dataloader=val_dl,
+                  model=model, device=device, optimizer=optimizer, loss_function=loss_function)
 
-    train(n_epochs=200,
-        train_dataloader=train_dl,
-        val_dataloader=val_dl,
-        model = model,
-        device = device,
-        optimizer=optimizer,
-        loss_function=loss)
+    actuals, predictions = predict_all(model, test_dl, device)
+    print("\nTest metrics:\n==========")
+    print(classification_report(actuals, predictions, labels=[0, 1, 2],
+                                target_names=CLASS_NAMES, zero_division=0))
+    print("Confusion matrix (rows = true, cols = predicted; order: neutral, positive, negative)\n==============")
+    print(confusion_matrix(actuals, predictions, labels=[0, 1, 2]))
 
-    model.eval()
+    evaluate_probe(model, mean, std, device)
 
-    predictions = []
-    actuals = []
-    with torch.no_grad():
-        for inputs, targets in test_dl:
-            inputs, targets = inputs.to(device), targets.to(device)
-            prob = model(inputs)
-            if prob.item() >= 0.5:
-                predictions += [1]
-            else:
-                predictions += [0]
-            actuals.append(targets.item())
-
-    print("Test metrics:\n==========")
-    print(classification_report(actuals, predictions))
-    print("\nConfusion matrix\n==============\n", confusion_matrix(actuals, predictions))
-    torch.save(model.state_dict(), Path(__file__).resolve().parent / "value_function.pth")
-
-    
+    torch.save({'state_dict': model.state_dict(), 'mean': mean.cpu(), 'std': std.cpu(),
+                'hidden': HIDDEN_SIZE, 'classes': CLASS_NAMES}, CHECKPOINT_PATH)
+    print(f"\nSaved checkpoint to {CHECKPOINT_PATH}")

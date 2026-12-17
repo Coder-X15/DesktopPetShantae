@@ -1,0 +1,43 @@
+label,group,text,note
+positive,g01,That's what I intended.,affirmed
+negative,g01,That's not what I intended.,negated complaint
+positive,g02,That is right.,affirmed
+negative,g02,That isn't right.,negated complaint
+positive,g03,"Yes, that's right.",yes + approval
+negative,g03,"No, that's wrong.",no + complaint
+positive,g04,That's helpful.,affirmed
+negative,g04,That's not helpful.,negated complaint
+positive,g05,You understood me.,affirmed
+negative,g05,You didn't understand me.,negated complaint
+positive,g06,That answers my question.,affirmed
+negative,g06,That doesn't answer my question.,negated complaint
+positive,g07,"No problem, that works.",benign negation + approval
+negative,g07,"That's a problem, it doesn't work.",negated complaint
+neutral,g07,No problem.,pleasantry
+positive,g08,"Not bad, that's helpful.",benign negation
+negative,g08,"Not helpful, that's bad.",negated complaint
+positive,g09,That's not bad at all.,benign negation
+negative,g09,That's not good at all.,negated complaint
+positive,g10,"No, that is just perfect.",no + approval
+negative,g10,"No, that's not what I wanted.",no + complaint
+neutral,g10,"No thanks, that's all.",decline offer
+positive,g11,"Don't change a thing, it's great.",imperative + approval
+negative,g11,Don't give me that answer again.,imperative + complaint
+neutral,g11,Don't worry about it.,pleasantry
+positive,g12,"Yes, I wanted to reset my password.",confirmation
+negative,g12,"No, I wanted to reset my password.",correction
+neutral,g12,"No, I don't have a promo code.",slot answer
+positive,g13,"I never doubted that would work, thanks.",negation + approval
+negative,g13,I never said that.,implied complaint
+neutral,g13,I never got my refund.,new issue
+neutral,g14,"I don't want to cancel, I want to upgrade.",negation in request
+neutral,g14,"I want to cancel, don't upgrade.",negation in request
+positive,g15,Exactly what I asked.,short approval
+negative,g15,Not what I asked.,short complaint
+neutral,g15,"Nothing else, thanks.",short closure
+positive,g16,"I was on the phone earlier and the other agent didn't have any updates, but your answer is perfect, thank you.","long, negation diluted"
+negative,g16,"I was on the phone earlier and the other agent had updates for me, but your answer is totally wrong.","long, no negation"
+neutral,g16,"I was on the phone earlier and the other agent didn't have any updates, so could you check my order status?","long, negation in request"
+neutral,g17,"I'm not in a hurry and I don't mind waiting, so take your time with this one.",long benign negation
+negative,g17,I explained my situation clearly at the start and I really think you're not following what I need.,long negated complaint
+positive,g17,"I'm not worried about the delay at all, because the answer you gave was exactly right and very clear.",long negation + approval
